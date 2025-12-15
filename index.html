@@ -1,0 +1,237 @@
+
+<!-- <---Syed Zubair Sarwar (BSE-23S-086) 6B----> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f6f8;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh
+}
+form{
+background:#fff;
+padding:20px;
+width:380px;
+border-radius:6px;
+box-shadow:0 4px 10px rgba(0,0,0,.1)
+}
+h2{
+text-align:center;
+margin-bottom:15px
+}
+.field{
+margin-bottom:14px
+}
+label{
+display:block;
+margin-bottom:6px;
+font-size:14px
+}
+input,select{
+width:100%;
+padding:8px;
+border:1px solid #ccc;
+border-radius:4px
+}
+.gender-group{
+display:flex;
+gap:20px
+}
+.gender-group label{
+display:flex;
+align-items:center;
+gap:6px;
+margin:0
+}
+.terms{
+display:flex;
+align-items:center
+}
+.terms input{
+width:auto;
+margin:0 6px 0 0
+}
+.terms label{
+margin:0
+}
+.error{
+color:#c0392b;
+font-size:12px;
+margin-top:4px
+}
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:4px;
+background:#3498db;
+color:#fff;
+font-size:15px;
+cursor:pointer
+}
+button:disabled{
+background:#aaa;
+cursor:not-allowed
+}
+.summary{
+margin-top:20px;
+padding:15px;
+background:#ecf0f1;
+border-radius:4px
+}
+</style>
+</head>
+<body>
+
+<form id="regForm">
+<h2>Registration</h2>
+
+<div class="field">
+<label>First Name</label>
+<input type="text" id="fname">
+</div>
+
+<div class="field">
+<label>Last Name</label>
+<input type="text" id="lname">
+</div>
+
+<div class="field">
+<label>Surname / Family Name</label>
+<input type="text" id="sname">
+</div>
+
+<div class="field">
+<label>Email</label>
+<input type="text" id="email">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input type="password" id="password">
+</div>
+
+<div class="field">
+<label>Confirm Password</label>
+<input type="password" id="cpassword">
+</div>
+
+<div class="field">
+<label>Gender</label>
+<div class="gender-group">
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+</div>
+</div>
+
+<div class="field">
+<label>Country</label>
+<select id="country">
+<option value="">Select Country</option>
+<option>Pakistan</option>
+<option>India</option>
+<option>USA</option>
+<option>UK</option>
+</select>
+</div>
+
+<div class="field terms">
+<input type="checkbox" id="terms">
+<label for="terms">Accept Terms & Conditions</label>
+</div>
+
+<button type="submit" id="submitBtn" disabled>Submit</button>
+</form>
+
+<script>
+const form=document.getElementById("regForm")
+const submitBtn=document.getElementById("submitBtn")
+
+function showError(input,msg){
+let err=input.parentElement.querySelector(".error")
+if(!err){
+err=document.createElement("div")
+err.classList.add("error")
+input.parentElement.appendChild(err)
+}
+err.textContent=msg
+}
+
+function clearError(input){
+let err=input.parentElement.querySelector(".error")
+if(err) err.remove()
+}
+
+function validate(){
+let valid=true
+
+const fname=document.getElementById("fname")
+if(fname.value.length<5){
+showError(fname,"At least 5 characters")
+valid=false
+}else clearError(fname)
+
+const email=document.getElementById("email")
+if(!email.value.includes("@")){
+showError(email,"Invalid email")
+valid=false
+}else clearError(email)
+
+const pass=document.getElementById("password")
+if(!/^(?=.*[A-Z]).{8,}$/.test(pass.value)){
+showError(pass,"8 chars and one uppercase")
+valid=false
+}else clearError(pass)
+
+const cpass=document.getElementById("cpassword")
+if(cpass.value!==pass.value || cpass.value===""){
+showError(cpass,"Passwords do not match")
+valid=false
+}else clearError(cpass)
+
+const gender=document.querySelector('input[name="gender"]:checked')
+if(!gender) valid=false
+
+const country=document.getElementById("country")
+if(country.value===""){
+showError(country,"Select a country")
+valid=false
+}else clearError(country)
+
+const terms=document.getElementById("terms")
+if(!terms.checked) valid=false
+
+submitBtn.disabled=!valid
+return valid
+}
+
+form.addEventListener("input",validate)
+form.addEventListener("change",validate)
+
+form.addEventListener("submit",function(e){
+e.preventDefault()
+if(!validate()) return
+
+const summary=document.createElement("div")
+summary.classList.add("summary")
+
+summary.innerHTML=
+"<h3>Summary</h3>"+
+"<p>Name: "+fname.value+" "+lname.value+"</p>"+
+"<p>Email: "+email.value+"</p>"+
+"<p>Country: "+country.value+"</p>"+
+"<p>Gender: "+document.querySelector('input[name=\"gender\"]:checked').value+"</p>"
+
+form.appendChild(summary)
+submitBtn.disabled=true
+})
+</script>
+
+</body>
+</html>
